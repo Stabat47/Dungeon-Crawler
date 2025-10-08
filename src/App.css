@@ -1,0 +1,152 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-color: black;
+  color: green;
+  font-family: monospace;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  height: 100vh;
+}
+
+#game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Grid constants */
+:root {
+  --cols: 20;
+  --rows: 15;
+  --gap: 2px;
+  --tileBase: 40px;
+  --uiTop: 40px;
+  --uiBottom: 90px;
+  --tileFitW: calc((100vw - (var(--cols) - 1) * var(--gap) - 12px) / var(--cols));
+  --tileFitH: calc(
+    (100vh - var(--uiTop) - var(--uiBottom) - (var(--rows) - 1) * var(--gap) - 12px) /
+      var(--rows)
+  );
+  --tile: min(var(--tileBase), var(--tileFitW), var(--tileFitH));
+}
+
+#dungeon {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--tile));
+  grid-template-rows: repeat(var(--rows), var(--tile));
+  gap: var(--gap);
+  overflow: hidden;
+  margin-bottom: 5px;
+  border: 2px solid lime;
+}
+
+.tile {
+  width: var(--tile);
+  height: var(--tile);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--tile) * 0.75);
+}
+
+.tile.hidden {
+  color: darkgreen;
+}
+.tile.wall {
+  color: gray;
+}
+.tile.floor {
+  color: #222;
+}
+.tile.player {
+  color: yellow;
+}
+.tile.enemy {
+  color: red;
+}
+.tile.boss {
+  color: purple;
+}
+.tile.item {
+  color: cyan;
+}
+.tile.treasure {
+  color: gold;
+}
+
+#message {
+  width: calc(var(--cols) * var(--tile) + (var(--cols) - 1) * var(--gap));
+  height: 30px;
+  border: 2px solid lime;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  background-color: black;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  background-color: lime;
+  color: black;
+  border: none;
+  font-weight: bold;
+}
+
+@media (max-width: 520px), (max-height: 700px) {
+  :root {
+    --uiTop: 56px;
+    --uiBottom: 110px;
+  }
+  #message {
+    font-size: 14px;
+  }
+  button {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+}
+
+.instructions {
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 320px;
+  margin: auto;
+  text-align: left;
+}
+
+.instructions h2 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: lime;
+}
+
+.instructions ul {
+  list-style: none;
+  padding: 0;
+}
+
+.instructions li {
+  margin: 8px 0;
+  line-height: 1.4;
+}
+
+.instructions button {
+  display: block;
+  margin: 20px auto 0;
+  background: lime;
+  color: black;
+  border: none;
+  padding: 10px 18px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
