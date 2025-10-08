@@ -61,7 +61,7 @@ Playable on desktop and mobile thanks to the on-screen D-pad.
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/<your-username>/dungeon-game.git
+git clone https://github.com/Stabat47/Dungeon-Crawler.git
 cd dungeon-game
 npm install
 npm run dev
@@ -73,7 +73,7 @@ Sound effects sourced from [pixabay.com](https://pixabay.com/sound-effects/searc
 ---
 
 ## Play live
-Play live [Dungeon Crawler]()
+Play live [Dungeon Crawler](https://dungeon-crawler-two.vercel.app/)
 
 ## 📸 Screenshot
 ![image](./public/image.png)
